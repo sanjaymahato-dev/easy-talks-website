@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1b33;
+  --color-deep: #16305a;
+  --color-royal: #1f4fd1;
+  --color-royal-700: #1a43b3;
+  --color-royal-50: #eef3ff;
+  --color-accent: #d7262e;
+  --color-accent-700: #b01e25;
+  --color-paper: #f7f8fa;
+  --color-ink: #1a2230;
+  --color-muted: #5a6578;
+  --color-line: #e3e7ee;
+  --color-mist: #b4c0d4;
+
+  --ease-stage: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-royal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .surface-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+/* Motion: CSS only, opt-in, and switched off for reduced-motion users. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes beam {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-rise {
+    animation: rise 0.9s var(--ease-stage) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .animate-beam {
+    animation: beam 1.6s ease-out both;
+    animation-delay: 200ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
